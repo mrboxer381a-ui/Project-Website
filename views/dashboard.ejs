@@ -1,0 +1,72 @@
+<%- include('partials/header') %>
+
+    <section class="section active">
+        <h2>Dashboard</h2>
+        <div class="stats">
+            <div class="stat-card">
+                <h3>Total Transactions</h3>
+                <p>
+                    <%= totalTransactions %>
+                </p>
+            </div>
+            <div class="stat-card">
+                <h3>Total Profit</h3>
+                <p>PKR <%= totalProfit.toFixed(2) %>
+                </p>
+            </div>
+            <div class="stat-card">
+                <h3>Pending Bills</h3>
+                <p>
+                    <%= pendingBills %>
+                </p>
+            </div>
+        </div>
+        <div class="recent-records">
+            <h3>Recent Entries</h3>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Customer</th>
+                            <th>Product</th>
+                            <th>Qty</th>
+                            <th>Profit</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% if (recentEntries.length===0) { %>
+                            <tr>
+                                <td colspan="6" style="text-align:center; color:#888;">No entries yet</td>
+                            </tr>
+                            <% } else { %>
+                                <% recentEntries.forEach(entry=> { %>
+                                    <tr>
+                                        <td>
+                                            <%= formatDate(entry.date) %>
+                                        </td>
+                                        <td>
+                                            <%= entry.customerName %>
+                                        </td>
+                                        <td>
+                                            <%= entry.productName %>
+                                        </td>
+                                        <td>
+                                            <%= entry.quantity %>
+                                        </td>
+                                        <td>PKR <%= entry.profit.toFixed(2) %>
+                                        </td>
+                                        <td>
+                                            <%= entry.status %>
+                                        </td>
+                                    </tr>
+                                    <% }) %>
+                                        <% } %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>

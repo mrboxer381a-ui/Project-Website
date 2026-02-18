@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Security Solution CRM</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <!-- Site header with brand and navigation -->
+    <header class="header">
+      <div class="container header-container">
+        <div class="logo">
+          <h1>World Security Solution</h1>
+          <span class="subtitle">CCTV &amp; IT Services CRM</span>
+        </div>
+        <nav class="navigation">
+          <ul>
+            <li><a href="#" data-section="dashboard" class="nav-link active">Dashboard</a></li>
+            <li><a href="#" data-section="add-entry" class="nav-link">Add Entry</a></li>
+            <li><a href="#" data-section="records" class="nav-link">Records</a></li>
+            <li><a href="#" data-section="calculators" class="nav-link">Calculators</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero area with decorative background image -->
+    <section class="hero" style="background-image: url('images/banner.png');">
+      <div class="hero-overlay">
+        <h2>Secure Your Business</h2>
+        <p>Track customer purchases, profits and inventory effortlessly.</p>
+      </div>
+    </section>
+
+    <!-- Main content area with different application sections -->
+    <main class="container">
+      <!-- Dashboard section: shows aggregated statistics and recent entries -->
+      <section id="dashboard" class="section active">
+        <h2>Dashboard</h2>
+        <div class="stats">
+          <div class="stat-card">
+            <h3>Total Transactions</h3>
+            <p id="totalTransactions">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Profit</h3>
+            <p id="totalProfit">PKR 0.00</p>
+          </div>
+          <div class="stat-card">
+            <h3>Pending Bills</h3>
+            <p id="pendingBills">0</p>
+          </div>
+        </div>
+        <div class="recent-records">
+          <h3>Recent Entries</h3>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Qty</th>
+                  <th>Profit</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recentTableBody">
+                <!-- Populated via JavaScript -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add entry section: form to add new customer purchase -->
+      <section id="add-entry" class="section">
+        <h2>Add New Entry</h2>
+        <form id="entryForm" autocomplete="off">
+          <!-- Customer and date information -->
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="customerName">Customer Name</label>
+              <input type="text" id="customerName" name="customerName" required />
+            </div>
+            <div class="form-group">
+              <label for="date">Date</label>
+              <input type="date" id="date" name="date" required />
+            </div>
+            <div class="form-group">
+              <label for="status">Bill Status</label>
+              <select id="status" name="status">
+                <option value="Pending">Pending</option>
+                <option value="Complete">Complete</option>
+              </select>
+            </div>
+          </div>
+          <!-- Dynamic product items -->
+          <div class="product-items">
+            <h3>Products</h3>
+            <div id="productItemsContainer"><!-- product rows inserted by JS --></div>
+            <button type="button" class="btn secondary" id="addProductBtn">Add Product</button>
+          </div>
+          <!-- Delivery option -->
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="deliveryOption">Delivery?</label>
+              <select id="deliveryOption" name="deliveryOption">
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+              </select>
+            </div>
+            <div class="form-group" id="deliveryChargeGroup" style="display: none;">
+              <label for="deliveryCharge">Delivery Charges (PKR)</label>
+              <input type="number" id="deliveryCharge" name="deliveryCharge" min="0" step="0.01" />
+            </div>
+            <div class="form-group">
+              <label for="totalProfitField">Total Profit (PKR)</label>
+              <input type="number" id="totalProfitField" name="totalProfitField" readonly />
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn primary">Add Entry</button>
+            <button type="reset" class="btn" id="entryResetBtn">Reset</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Records section: full list of entries with filtering -->
+      <section id="records" class="section">
+        <h2>All Records</h2>
+        <!-- Monthly summary will be dynamically populated by JavaScript -->
+        <div class="monthly-summary">
+          <p>Current month profit: <span id="monthlyProfit">PKR 0.00</span></p>
+          <p>Date/Time: <span id="currentTime"></span></p>
+        </div>
+        <div class="filters">
+          <label for="statusFilter">Filter by Status</label>
+          <select id="statusFilter">
+            <option value="All">All</option>
+            <option value="Pending">Pending</option>
+            <option value="Complete">Complete</option>
+          </select>
+          <label for="monthFilter" class="month-filter-label">Select Month</label>
+          <select id="monthFilter" name="monthFilter">
+            <option value="">All</option>
+          </select>
+        </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Date</th>
+                <th>Customer</th>
+                <th>Product</th>
+                <th>Buying Price</th>
+                <th>Selling Price</th>
+                <th>Quantity</th>
+                <th>Profit</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recordsTableBody">
+              <!-- Populated via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Calculators section: simple and business calculators for quick computations -->
+      <section id="calculators" class="section">
+        <h2>Calculators</h2>
+        <!-- Simple Calculator -->
+        <div class="calculator simple-calculator">
+          <h3>Simple Calculator</h3>
+          <div class="calc-display">
+            <input type="text" id="simpleCalcDisplay" readonly />
+          </div>
+          <div class="calc-buttons">
+            <!-- First row -->
+            <button type="button" class="calc-btn" data-value="7">7</button>
+            <button type="button" class="calc-btn" data-value="8">8</button>
+            <button type="button" class="calc-btn" data-value="9">9</button>
+            <button type="button" class="calc-btn operator" data-value="/">÷</button>
+            <!-- Second row -->
+            <button type="button" class="calc-btn" data-value="4">4</button>
+            <button type="button" class="calc-btn" data-value="5">5</button>
+            <button type="button" class="calc-btn" data-value="6">6</button>
+            <button type="button" class="calc-btn operator" data-value="*">×</button>
+            <!-- Third row -->
+            <button type="button" class="calc-btn" data-value="1">1</button>
+            <button type="button" class="calc-btn" data-value="2">2</button>
+            <button type="button" class="calc-btn" data-value="3">3</button>
+            <button type="button" class="calc-btn operator" data-value="-">−</button>
+            <!-- Fourth row -->
+            <button type="button" class="calc-btn" data-value="0">0</button>
+            <button type="button" class="calc-btn" data-value=".">.</button>
+            <button type="button" class="calc-btn" id="clearCalc">C</button>
+            <button type="button" class="calc-btn operator" data-value="+">+</button>
+            <!-- Fifth row: equals -->
+            <button type="button" class="calc-btn equals" id="calcEquals">=</button>
+          </div>
+        </div>
+
+        <!-- Business Calculator -->
+        <div class="calculator business-calculator">
+          <h3>Business Calculator</h3>
+          <p>Use this calculator for quick profit calculations without saving any data.</p>
+          <form id="businessCalcForm" autocomplete="off">
+            <div class="business-products">
+              <h4>Products</h4>
+              <div id="businessItemsContainer"><!-- dynamic product rows inserted by JS --></div>
+              <button type="button" class="btn secondary" id="addBusinessItemBtn">Add Product</button>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="businessDeliveryOption">Delivery?</label>
+                <select id="businessDeliveryOption" name="businessDeliveryOption">
+                  <option value="no">No</option>
+                  <option value="yes">Yes</option>
+                </select>
+              </div>
+              <div class="form-group" id="businessDeliveryGroup" style="display: none;">
+                <label for="businessDeliveryCharge">Delivery Charges (PKR)</label>
+                <input type="number" id="businessDeliveryCharge" name="businessDeliveryCharge" min="0" step="0.01" />
+              </div>
+            </div>
+            <div class="business-summary">
+              <p>Total Buying: <span id="businessTotalBuying">PKR 0.00</span></p>
+              <p>Total Selling: <span id="businessTotalSelling">PKR 0.00</span></p>
+              <p>Delivery Charges: <span id="businessTotalDelivery">PKR 0.00</span></p>
+              <p>Total Profit: <span id="businessTotalProfit">PKR 0.00</span></p>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn primary" id="businessCalcBtn">Calculate</button>
+              <button type="reset" class="btn" id="businessCalcReset">Reset</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- Site footer -->
+    <footer class="footer">
+      <p>&copy; 2026 World Security Solution – CCTV &amp; IT Services</p>
+    </footer>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

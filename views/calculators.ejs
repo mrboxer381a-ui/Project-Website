@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+
+    <section class="section active">
+        <h2>Calculators</h2>
+
+        <!-- Simple Calculator -->
+        <div class="calculator simple-calculator">
+            <h3>Simple Calculator</h3>
+            <div class="calc-display">
+                <input type="text" id="simpleCalcDisplay" readonly />
+            </div>
+            <div class="calc-buttons">
+                <button type="button" class="calc-btn" data-value="7">7</button>
+                <button type="button" class="calc-btn" data-value="8">8</button>
+                <button type="button" class="calc-btn" data-value="9">9</button>
+                <button type="button" class="calc-btn operator" data-value="/">÷</button>
+                <button type="button" class="calc-btn" data-value="4">4</button>
+                <button type="button" class="calc-btn" data-value="5">5</button>
+                <button type="button" class="calc-btn" data-value="6">6</button>
+                <button type="button" class="calc-btn operator" data-value="*">×</button>
+                <button type="button" class="calc-btn" data-value="1">1</button>
+                <button type="button" class="calc-btn" data-value="2">2</button>
+                <button type="button" class="calc-btn" data-value="3">3</button>
+                <button type="button" class="calc-btn operator" data-value="-">−</button>
+                <button type="button" class="calc-btn" data-value="0">0</button>
+                <button type="button" class="calc-btn" data-value=".">.</button>
+                <button type="button" class="calc-btn" id="clearCalc">C</button>
+                <button type="button" class="calc-btn operator" data-value="+">+</button>
+                <button type="button" class="calc-btn equals" id="calcEquals">=</button>
+            </div>
+        </div>
+
+        <!-- Business Calculator -->
+        <div class="calculator business-calculator">
+            <h3>Business Calculator</h3>
+            <p>Use this calculator for quick profit calculations without saving any data.</p>
+            <form id="businessCalcForm" autocomplete="off">
+                <div class="business-products">
+                    <h4>Products</h4>
+                    <div id="businessItemsContainer"></div>
+                    <button type="button" class="btn secondary" id="addBusinessItemBtn">Add Product</button>
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="businessDeliveryOption">Delivery?</label>
+                        <select id="businessDeliveryOption" name="businessDeliveryOption">
+                            <option value="no">No</option>
+                            <option value="yes">Yes</option>
+                        </select>
+                    </div>
+                    <div class="form-group" id="businessDeliveryGroup" style="display: none;">
+                        <label for="businessDeliveryCharge">Delivery Charges (PKR)</label>
+                        <input type="number" id="businessDeliveryCharge" name="businessDeliveryCharge" min="0"
+                            step="0.01" />
+                    </div>
+                </div>
+                <div class="business-summary">
+                    <p>Total Buying: <span id="businessTotalBuying">PKR 0.00</span></p>
+                    <p>Total Selling: <span id="businessTotalSelling">PKR 0.00</span></p>
+                    <p>Delivery Charges: <span id="businessTotalDelivery">PKR 0.00</span></p>
+                    <p>Total Profit: <span id="businessTotalProfit">PKR 0.00</span></p>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn primary" id="businessCalcBtn">Calculate</button>
+                    <button type="reset" class="btn" id="businessCalcReset">Reset</button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>

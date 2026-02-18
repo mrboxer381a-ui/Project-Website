@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>World Security Solution CRM</title>
+    <link rel="stylesheet" href="/css/style.css" />
+</head>
+
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <div class="logo">
+                <h1>World Security Solution</h1>
+                <span class="subtitle">CCTV &amp; IT Services CRM</span>
+            </div>
+            <nav class="navigation">
+                <ul>
+                    <li><a href="/" class="nav-link <%= page === 'dashboard' ? 'active' : '' %>">Dashboard</a></li>
+                    <li><a href="/add-entry" class="nav-link <%= page === 'add-entry' ? 'active' : '' %>">Add Entry</a>
+                    </li>
+                    <li><a href="/records" class="nav-link <%= page === 'records' ? 'active' : '' %>">Records</a></li>
+                    <li><a href="/calculators"
+                            class="nav-link <%= page === 'calculators' ? 'active' : '' %>">Calculators</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" style="background-image: url('/images/banner.png');">
+        <div class="hero-overlay">
+            <h2>Secure Your Business</h2>
+            <p>Track customer purchases, profits and inventory effortlessly.</p>
+        </div>
+    </section>
+
+    <main class="container">

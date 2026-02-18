@@ -1,0 +1,72 @@
+<%- include('partials/header') %>
+
+    <section class="section active">
+        <h2>Add New Entry</h2>
+        <form id="entryForm" action="/add-entry" method="POST" autocomplete="off">
+            <!-- Customer and date information -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="customerName">Customer Name</label>
+                    <input type="text" id="customerName" name="customerName" required />
+                </div>
+                <div class="form-group">
+                    <label for="date">Date</label>
+                    <input type="date" id="date" name="date" required />
+                </div>
+                <div class="form-group">
+                    <label for="status">Bill Status</label>
+                    <select id="status" name="status">
+                        <option value="Pending">Pending</option>
+                        <option value="Complete">Complete</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Dynamic product items -->
+            <div class="product-items">
+                <h3>Products</h3>
+                <div id="productItemsContainer">
+                    <!-- One default product row -->
+                    <div class="product-row">
+                        <input type="text" name="productName" class="item-productName" placeholder="Product Name"
+                            required />
+                        <input type="number" name="buyingPrice" class="item-buyingPrice" placeholder="Buying Price"
+                            min="0" step="0.01" required />
+                        <input type="number" name="sellingPrice" class="item-sellingPrice" placeholder="Selling Price"
+                            min="0" step="0.01" required />
+                        <input type="number" name="quantity" class="item-quantity" placeholder="Qty" min="1" step="1"
+                            value="1" required />
+                        <input type="number" class="item-profit" placeholder="Profit" readonly />
+                        <button type="button" class="remove-product" title="Remove">&times;</button>
+                    </div>
+                </div>
+                <button type="button" class="btn secondary" id="addProductBtn">Add Product</button>
+            </div>
+
+            <!-- Delivery option -->
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="deliveryOption">Delivery?</label>
+                    <select id="deliveryOption" name="deliveryOption">
+                        <option value="no">No</option>
+                        <option value="yes">Yes</option>
+                    </select>
+                </div>
+                <div class="form-group" id="deliveryChargeGroup" style="display: none;">
+                    <label for="deliveryCharge">Delivery Charges (PKR)</label>
+                    <input type="number" id="deliveryCharge" name="deliveryCharge" min="0" step="0.01" />
+                </div>
+                <div class="form-group">
+                    <label for="totalProfitField">Total Profit (PKR)</label>
+                    <input type="number" id="totalProfitField" name="totalProfitField" readonly />
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn primary">Add Entry</button>
+                <button type="reset" class="btn" id="entryResetBtn">Reset</button>
+            </div>
+        </form>
+    </section>
+
+    <%- include('partials/footer') %>

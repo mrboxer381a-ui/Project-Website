@@ -1,0 +1,103 @@
+<%- include('partials/header') %>
+
+    <section class="section active">
+        <h2>All Records</h2>
+
+        <!-- Monthly summary -->
+        <div class="monthly-summary">
+            <p>Current month profit: <span id="monthlyProfit">PKR <%= monthlyProfit.toFixed(2) %></span></p>
+            <p>Date/Time: <span id="currentTime">
+                    <%= currentTime %>
+                </span></p>
+        </div>
+
+        <!-- Filters -->
+        <form method="GET" action="/records" class="filters">
+            <label for="statusFilter">Filter by Status</label>
+            <select id="statusFilter" name="status" onchange="this.form.submit()">
+                <option value="All" <%=currentStatus==='All' ? 'selected' : '' %>>All</option>
+                <option value="Pending" <%=currentStatus==='Pending' ? 'selected' : '' %>>Pending</option>
+                <option value="Complete" <%=currentStatus==='Complete' ? 'selected' : '' %>>Complete</option>
+            </select>
+
+            <label for="monthFilter" class="month-filter-label">Select Month</label>
+            <select id="monthFilter" name="month" onchange="this.form.submit()">
+                <option value="">All</option>
+                <% monthOptions.forEach(opt=> { %>
+                    <option value="<%= opt.value %>" <%=currentMonth===opt.value ? 'selected' : '' %>><%= opt.label %>
+                    </option>
+                    <% }) %>
+            </select>
+        </form>
+
+        <!-- Records table -->
+        <div class="table-container">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Date</th>
+                        <th>Customer</th>
+                        <th>Product</th>
+                        <th>Buying Price</th>
+                        <th>Selling Price</th>
+                        <th>Quantity</th>
+                        <th>Profit</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% if (entries.length===0) { %>
+                        <tr>
+                            <td colspan="10" style="text-align:center; color:#888;">No records found</td>
+                        </tr>
+                        <% } else { %>
+                            <% entries.forEach((entry, index)=> { %>
+                                <tr>
+                                    <td>
+                                        <%= index + 1 %>
+                                    </td>
+                                    <td>
+                                        <%= formatDate(entry.date) %>
+                                    </td>
+                                    <td>
+                                        <%= entry.customerName %>
+                                    </td>
+                                    <td>
+                                        <%= entry.productName %>
+                                    </td>
+                                    <td>PKR <%= entry.buyingPrice.toFixed(2) %>
+                                    </td>
+                                    <td>PKR <%= entry.sellingPrice.toFixed(2) %>
+                                    </td>
+                                    <td>
+                                        <%= entry.quantity %>
+                                    </td>
+                                    <td>PKR <%= entry.profit.toFixed(2) %>
+                                    </td>
+                                    <td>
+                                        <%= entry.status %>
+                                    </td>
+                                    <td>
+                                        <% if (entry.status==='Pending' ) { %>
+                                            <form action="/entries/<%= entry._id %>/toggle-status" method="POST"
+                                                style="display:inline;">
+                                                <button type="submit" class="btn secondary">Mark Complete</button>
+                                            </form>
+                                            <% } %>
+                                                <form action="/entries/<%= entry._id %>/delete" method="POST"
+                                                    style="display:inline;"
+                                                    onsubmit="return confirm('Delete this entry?')">
+                                                    <button type="submit" class="btn">Delete</button>
+                                                </form>
+                                    </td>
+                                </tr>
+                                <% }) %>
+                                    <% } %>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
