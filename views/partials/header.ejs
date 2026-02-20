@@ -15,6 +15,11 @@
                 <h1>World Security Solution</h1>
                 <span class="subtitle">CCTV &amp; IT Services CRM</span>
             </div>
+            <button class="hamburger" aria-label="Toggle navigation">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
             <nav class="navigation">
                 <ul>
                     <li><a href="/" class="nav-link <%= page === 'dashboard' ? 'active' : '' %>">Dashboard</a></li>
@@ -27,6 +32,20 @@
             </nav>
         </div>
     </header>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navigation = document.querySelector('.navigation');
+
+            if (hamburger) {
+                hamburger.addEventListener('click', () => {
+                    hamburger.classList.toggle('active');
+                    navigation.classList.toggle('active');
+                });
+            }
+        });
+    </script>
 
     <section class="hero" style="background-image: url('/images/banner.png');">
         <div class="hero-overlay">

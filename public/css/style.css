@@ -486,3 +486,124 @@ body {
     font-size: 1.8rem;
   }
 }
+
+/* Hamburger Menu Styles */
+.hamburger {
+  display: none;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.bar {
+  display: block;
+  width: 25px;
+  height: 3px;
+  margin: 5px auto;
+  transition: all 0.3s ease-in-out;
+  background-color: #ffffff;
+}
+
+/* Media Queries for Tablet and Mobile */
+@media (max-width: 768px) {
+  .header-container {
+    padding: 1rem;
+    position: relative;
+  }
+  
+  .hamburger {
+    display: block;
+    z-index: 1001; /* Ensure it's above the menu */
+  }
+
+  .hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .hamburger.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+
+  .hamburger.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .navigation {
+    position: fixed;
+    left: -100%;
+    top: 0; 
+    /* Adjust top to be below header if you want, or 0 for full overlay. 
+       Let's do a slide-in from left that covers part of the screen or full screen.
+       Used top: 70px to sit below header usually, but let's make it a dedicated drawer.
+    */
+    top: 0;
+    width: 100%;
+    height: 100vh; /* full viewport height */
+    background-color: #014421; /* Match header background */
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+    z-index: 1000;
+    padding-top: 60px; /* Space for the close button if inside, or just header height */
+  }
+
+  .navigation.active {
+    left: 0;
+  }
+
+  .navigation ul {
+    flex-direction: column;
+    width: 100%;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .navigation a {
+    font-size: 1.5rem;
+    display: block;
+    padding: 1rem;
+  }
+
+  /* Adjust Hero for Mobile */
+  .hero {
+    height: 200px;
+    padding: 0 1rem;
+  }
+  
+  .hero h2 {
+    font-size: 1.5rem;
+  }
+
+  /* Adjust Stats Cards */
+  .stats {
+    flex-direction: column;
+  }
+  
+  .stat-card {
+    width: 100%; /* Full width on mobile */
+  }
+
+  /* Table Horizontal Scroll */
+  .table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 1rem;
+    border: 1px solid #055d33; /* subtle border to indicate boundary */
+    border-radius: 4px;
+  }
+  
+  /* Form Grids to Stack */
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Calculator Buttons */
+  .calc-buttons {
+    gap: 0.25rem;
+  }
+  
+  .calc-btn {
+    padding: 0.8rem; /* larger touch target */
+  }
+}
